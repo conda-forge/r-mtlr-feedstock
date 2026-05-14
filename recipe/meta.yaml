@@ -1,15 +1,15 @@
-{% set version = '0.2.1' %}
+{% set version = "0.2.2" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
   name: r-mtlr
-  version: "{{ version|replace('-', '_') }}"
+  version: {{ version|replace('-', '_') }}
 
 source:
   url:
     - {{ cran_mirror }}/src/contrib/MTLR_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/MTLR/MTLR_{{ version }}.tar.gz
-  sha256: 971195d5b859b0b951bbf8a84ef4ec33c91426acfeecbf5fafbdee637110011c
+  sha256: aae7aac80f7abf4b579430f434930f2d83175f1ab2258d4478475027845740ed
 
 build:
   number: 0
@@ -55,10 +55,8 @@ test:
 about:
   home: https://github.com/haiderstats/MTLR
   license: GPL-2.0-only
-  summary: An implementation of Multi-Task Logistic Regression (MTLR) for R. This package is
-    based on the method proposed by Yu et al. (2011) which utilized MTLR for generating
-    individual survival curves by learning feature weights which vary across time. This
-    model was further extended to account for left and interval censored data.
+  summary: An implementation of Multi-Task Logistic Regression (MTLR) for R. This package is based on the method proposed by Yu et al. (2011) which utilized MTLR for generating individual survival curves by learning feature weights which vary across time. This model was further extended to account for left and interval
+    censored data.
   license_family: GPL2
   license_file:
     - '{{ environ["PREFIX"] }}/lib/R/share/licenses/GPL-2'
