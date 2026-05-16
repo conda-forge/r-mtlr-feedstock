@@ -3,7 +3,7 @@
 
 package:
   name: r-mtlr
-  version: {{ version|replace('-', '_') }}
+  version: "{{ version|replace('-', '_') }}"
 
 source:
   url:
@@ -24,8 +24,9 @@ build:
 requirements:
   build:
     - {{ compiler('c') }}              # [not win]
-    - {{ stdlib("c") }}                   # [not win]
+    - {{ stdlib("c") }}                # [not win]
     - {{ compiler('m2w64_c') }}        # [win]
+    - {{ stdlib('m2w64_c') }}          # [win]
     - {{ compiler('cxx') }}            # [not win]
     - {{ compiler('m2w64_cxx') }}      # [win]
     - {{ posix }}filesystem        # [win]
@@ -38,14 +39,16 @@ requirements:
     - r-base
     - r-rcpp >=0.12.18
     - r-rcpparmadillo
-    - r-survival >=2.4.0
+    - r-rlang
+    - r-survival >=3.0.0
     - libblas
     - liblapack
   run:
     - r-base
     - r-rcpp >=0.12.18
     - r-rcpparmadillo
-    - r-survival >=2.4.0
+    - r-rlang
+    - r-survival >=3.0.0
 
 test:
   commands:
